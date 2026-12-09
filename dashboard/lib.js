@@ -44,8 +44,49 @@
     return null;
   }
 
+  function newId(prefix, now) {
+    var t = (now == null ? Date.now() : now).toString(36);
+    var r = "";
+    for (var i = 0; i < 4; i++) r += Math.floor(Math.random() * 36).toString(36);
+    return prefix + "_" + t + r;
+  }
+
+  function pageStats(pageId, products, drafts) {
+    var s = { products: 0, pending: 0, posted: 0 };
+    (products || []).forEach(function (p) { if (p.pageId === pageId && p.status !== "archived") s.products++; });
+    (drafts || []).forEach(function (d) {
+      if (d.pageId !== pageId) return;
+      if (d.status === "pending") s.pending++;
+      else if (d.status === "posted") s.posted++;
+    });
+    return s;
+  }
+
+  var STATUS_ORDER = { "new": 0, drafted: 1, posted: 2, archived: 3 };
+  function sortProducts(products) {
+    return (products || []).slice().sort(function (a, b) {
+      var sa = STATUS_ORDER[a.status], sb = STATUS_ORDER[b.status];
+      sa = sa == null ? 9 : sa; sb = sb == null ? 9 : sb;
+      if (sa !== sb) return sa - sb;
+      return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    });
+  }
+
+  function archivePlan(productId, drafts) {
+    return {
+      product: { status: "archived" },
+      draftUpdates: (drafts || [])
+        .filter(function (d) { return d.productId === productId && d.status === "pending"; })
+        .map(function (d) { return { id: d.id, status: "rejected" }; })
+    };
+  }
+
   var AO = {
     PAGE_IDS: PAGE_IDS,
+    newId: newId,
+    pageStats: pageStats,
+    sortProducts: sortProducts,
+    archivePlan: archivePlan,
     normalizeUrl: normalizeUrl,
     validateProduct: validateProduct,
     validatePhoto: validatePhoto
