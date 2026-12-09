@@ -1,0 +1,58 @@
+/*
+VOICE: calm work tool, a shop owner's ledger.
+IDEA: a market stall's order book, one coloured tab per page.
+PICTURE: the upload form and product list themselves, at the top.
+COLOUR and TYPE: white, ink #10131a, each page's own accent from settings; Literata.
+LAYOUT: form left, list right; stacks under 760px.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--muted:light-dark(#5b6170,#9aa1b0);
+  --line:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);
+  --pri:light-dark(#0b4f8a,#6aa8e6);--pri-ink:light-dark(#fff,#0b1420);--bad:light-dark(#c1121f,#ff7a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.1;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(32px,5vw,44px)}h2{font-size:21px;margin-bottom:12px}
+.band{padding:clamp(16px,3vw,32px) max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-bottom:12px}
+.sub,.muted{color:var(--muted)}.sub{margin:6px 0 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{border-radius:12px;padding:10px 14px;color:#fff;min-width:200px}
+.stat b{display:block;font-size:16px}.stat span{font-size:14px;opacity:.92;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding-block:0;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs a{flex:none;padding:12px 14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;min-height:44px}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.notice{background:light-dark(#fff3f3,#2a1416);color:var(--ink);margin:0}
+#v-products{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){#v-products{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;min-height:44px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer}
+button.primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.errs{margin:0;padding-left:18px;color:var(--bad);font-size:14px}.errs:empty{display:none}
+.list-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prod{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.prod img,.noimg{width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--soft)}
+.prod b{display:block;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--muted);align-items:center}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;color:#fff;white-space:nowrap}
+.st{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:13px}
+.prod a{color:var(--pri);overflow-wrap:anywhere;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:18px}
+.group{margin-bottom:24px}.group h3{margin:0 0 10px;font-size:17px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.draft video,.draft img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000}
+.draft p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pgrid h3{margin:0;font-size:18px}
+.check{display:flex;gap:8px;align-items:center;color:var(--ink)}.check input{width:auto;min-height:0}
+.saved{color:var(--muted);font-size:14px}
+ul.points{margin:6px 0 0;padding-left:20px}

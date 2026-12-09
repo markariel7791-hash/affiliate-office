@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Office</title>
+<meta name="claude:search" content="A private workspace for running Shopee affiliate Facebook pages. The owner uploads affiliate product links and photos for each page, reviews and approves draft Reels and posts made by AI agents, and sees what was posted and what the research playbook recommends. Clean white layout with one coloured card per page, tabs for products, drafts, posted, playbook and page settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div>
+    <h1>Affiliate Office</h1>
+    <p class="sub">Shopee affiliate para sa iyong Facebook pages. Hiwalay sa Agent Office.</p>
+  </div>
+  <div id="stats" class="stats" aria-live="polite"></div>
+</header>
+
+<nav class="band tabs scroll" aria-label="Mga seksyon">
+  <a href="#products">Products</a>
+  <a href="#drafts">Drafts</a>
+  <a href="#posted">Posted</a>
+  <a href="#playbook">Playbook</a>
+  <a href="#pages">Pages</a>
+</nav>
+
+<p id="notice" class="band notice" hidden></p>
+
+<main class="band">
+  <section id="v-products" class="view">
+    <form id="addForm" class="card form" novalidate>
+      <h2>Mag-upload ng product</h2>
+      <label>Page<select id="fPage" required></select></label>
+      <label>Shopee affiliate link<input id="fUrl" type="url" inputmode="url" placeholder="https://s.shopee.ph/..." required></label>
+      <label>Pangalan ng product<input id="fName" maxlength="120" placeholder="hal. Mini portable blender" required></label>
+      <label>Presyo (₱, optional)<input id="fPrice" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>Photos (1–5, JPG/PNG/WebP)<input id="fPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      <label>Notes para sa agent (optional)<textarea id="fNotes" rows="2" placeholder="hal. bagay sa mga nanay, i-highlight ang USB charging"></textarea></label>
+      <ul id="formErr" class="errs" aria-live="polite"></ul>
+      <button id="addBtn" class="primary" type="submit">I-save ang product</button>
+    </form>
+    <div>
+      <div class="list-head"><h2>Mga product</h2><span id="prodCount" class="muted"></span></div>
+      <ul id="prodList" class="plist"></ul>
+    </div>
+  </section>
+
+  <section id="v-drafts" class="view" hidden><h2>Naghihintay ng approval</h2><div id="draftList"></div></section>
+  <section id="v-posted" class="view" hidden><h2>Na-post na</h2><div id="postedList"></div></section>
+  <section id="v-playbook" class="view" hidden><h2>Playbook ng researcher</h2><div id="playList"></div></section>
+  <section id="v-pages" class="view" hidden><h2>Settings ng pages</h2><div id="pageForms" class="pgrid"></div></section>
+</main>
+
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
